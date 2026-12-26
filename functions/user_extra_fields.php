@@ -91,7 +91,7 @@ function eachline_save_user_extra_fields($user_id) {
     $fields = eachline_user_fields_map();
 
     foreach ($fields as $key => $field) {
-        $value = $_POST[$key] ?? '';
+        $value = wp_unslash($_POST[$key] ?? '');
 
         switch ($field['sanitize']) {
             case 'url':

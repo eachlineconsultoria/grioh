@@ -344,4 +344,12 @@ require_once get_template_directory() . '/functions/user_extra_fields.php';
 /**
  * Remove os textos das urls de categorias e tags
  */
-//require_once get_template_directory() . '/functions/remove-slug-category-tag.php';
+/**
+ * Evita erro fatal nos templates quando o ACF está desativado.
+ * A checagem de admin e WP-CLI evita redeclarar a função durante a ativação do plugin.
+ */
+if ( ! function_exists( 'get_field' ) && ! is_admin() && ! defined( 'WP_CLI' ) ) {
+	function get_field( $selector, $post_id = false ) {
+		return null;
+	}
+}
