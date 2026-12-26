@@ -39,9 +39,9 @@ add_action( 'customize_register', 'eachline_customize_register' );
 function eachline_customize_preview_js() {
 	wp_enqueue_script(
 		'eachline-customizer',
-		get_template_directory_uri() . '/assets/js/customizer.js',
+		get_template_directory_uri() . '/js/customizer.js',
 		[ 'customize-preview' ],
-		filemtime( get_template_directory() . '/assets/js/customizer.js' ),
+		filemtime( get_template_directory() . '/js/customizer.js' ),
 		true
 	);
 }

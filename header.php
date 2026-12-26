@@ -19,7 +19,7 @@
 <body <?php body_class('site'); ?>>
 	<?php wp_body_open(); ?>
 
-	<a class="skip-link screen-reader-text" href="#primary">
+	<a class="skip-link screen-reader-text" href="#main-content">
 		<?php esc_html_e('Pular para o conteúdo', 'eachline'); ?>
 	</a>
 
@@ -117,8 +117,7 @@ wp_nav_menu([
 
 	<!-- Modal Busca -->
 	<div class="modal fade" id="searchModal" tabindex="-1"
-		data-bs-backdrop="static" data-bs-keyboard="false"
-		aria-labelledby="searchModalLabel" aria-hidden="true">
+		aria-label="Pesquisar" aria-hidden="true">
 
 		<div class="modal-dialog modal-fullscreen">
 			<div class="modal-content bg-white d-flex align-items-center justify-content-center">

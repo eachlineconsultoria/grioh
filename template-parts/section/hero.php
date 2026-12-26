@@ -91,7 +91,7 @@ elseif (is_page() && has_post_thumbnail()) {
 
 /* 4) Fallback final */
 if (empty($hero_image_url)) {
-  $hero_image_url = get_template_directory_uri() . '/img/hero-default.jpg';
+  $hero_image_url = get_template_directory_uri() . '/img/hero-default.svg';
 }
 
 $hero_image_url = esc_url($hero_image_url);

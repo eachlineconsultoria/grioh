@@ -94,7 +94,7 @@ $services = [
                                         </a>
                                     <?php else: ?>
                                         <img
-                                            src="<?php echo esc_url(get_template_directory_uri() . '/img/case-default.jpg'); ?>"
+                                            src="<?php echo esc_url(get_template_directory_uri() . '/img/hero-default.svg'); ?>"
                                             alt="Imagem padrão"
                                             class="img-fluid card-image rounded-top w-100"
                                             loading="lazy" decoding="async">
@@ -178,7 +178,7 @@ $services = [
                                 </a>
                             <?php else: ?>
                                 <img
-                                    src="<?php echo esc_url(get_template_directory_uri() . '/img/case-default.jpg'); ?>"
+                                    src="<?php echo esc_url(get_template_directory_uri() . '/img/hero-default.svg'); ?>"
                                     alt="Imagem padrão"
                                     class="img-fluid rounded-top object-fit-cover w-100"
                                     loading="lazy" decoding="async">
@@ -220,8 +220,6 @@ $services = [
     <!-- =========================================================
          BLOCO 3: Big Numbers
          ========================================================= -->
-    <?php get_template_part('section/bignumbers'); ?>
-
     <?php if (is_active_sidebar('bignumbers')): ?>
         <section class="container bignumbers">
             <div class="row">

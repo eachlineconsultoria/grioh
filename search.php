@@ -7,6 +7,9 @@
  */
 
 get_header();
+?>
+<main id="main-content">
+<?php
 
 // 🔍 Termo pesquisado
 $search_query = get_search_query();
@@ -202,4 +205,5 @@ $total_results    = intval($search_query_obj->found_posts);
   <?php wp_reset_postdata(); ?>
 </section>
 
+</main>
 <?php get_footer(); ?>

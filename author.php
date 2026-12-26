@@ -49,7 +49,7 @@ $avatar = get_avatar_url($author_id, ['size' => 300]);
 
 ?>
 
-<main class="container py-5">
+<main id="main-content" class="container py-5">
 
   <!-- =============================
        BLOCO: Perfil do Autor
