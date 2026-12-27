@@ -46,8 +46,25 @@ $formas = [
 ];
 $logo_id = get_theme_mod('custom_logo');
 
+$indice = [
+  'marca-logo'       => 'Logotipo',
+  'marca-formas'     => 'Formas',
+  'marca-cores'      => 'Cores',
+  'marca-tipografia' => 'Tipografia',
+  'marca-icones'     => 'Ícones',
+  'marca-texto'      => 'Voz e texto',
+  'marca-foto'       => 'Fotografia',
+];
+
 get_header();
 ?>
+<style>
+  .manual-indice { position: sticky; top: 1.5rem; }
+  body.admin-bar .manual-indice { top: calc(32px + 1.5rem); }
+  .manual-indice h2 { margin-bottom: .5rem; }
+  [id^="marca-"] { scroll-margin-top: 4rem; }
+  @media (max-width: 991.98px) { .manual-indice { position: static; } }
+</style>
 <main id="main-content" class="site-main">
   <div class="container section-container">
     <header class="section-header mb-5">
@@ -55,6 +72,19 @@ get_header();
       <p class="section-description">Como usar a marca Eachline em materiais e produtos digitais.</p>
     </header>
 
+    <div class="row g-4">
+      <aside class="col-lg-3 order-lg-2">
+        <nav class="manual-indice border rounded p-3" aria-labelledby="indice-titulo">
+          <h2 id="indice-titulo" class="h5">Nesta página</h2>
+          <ul class="list-unstyled mb-0">
+            <?php foreach ($indice as $id => $nome) : ?>
+              <li><a class="d-block py-1" href="#<?php echo esc_attr($id); ?>"><?php echo esc_html($nome); ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9 order-lg-1">
     <section class="mb-5" aria-labelledby="marca-logo">
       <h2 id="marca-logo">Logotipo</h2>
       <?php if ($logo_id) : ?>
@@ -87,13 +117,9 @@ get_header();
       <h2 id="marca-formas">Formas</h2>
       <ul class="list-unstyled row g-3">
         <?php foreach ($formas as $arquivo => [$nome, $ideia, $texto]) : ?>
-          <li class="col-12 col-sm-6 col-md-3">
+          <li class="col-12 col-sm-6">
             <div class="border rounded p-4 text-center h-100">
-              <?php if ($arquivo === 'square') : // o SVG do tema tem outro tom de rosa ?>
-                <span class="d-inline-block rounded-1" style="width:56px;height:56px;margin:4px;background:#f363f7" aria-hidden="true"></span>
-              <?php else : ?>
-                <img src="<?php echo esc_url(get_template_directory_uri() . "/img/icons/icon-{$arquivo}.svg"); ?>" alt="" width="64" height="64">
-              <?php endif; ?>
+              <img src="<?php echo esc_url(get_template_directory_uri() . "/img/icons/icon-{$arquivo}.svg"); ?>" alt="" width="64" height="64">
               <h3 class="h5 mt-3"><?php echo esc_html($nome . ': ' . $ideia); ?></h3>
               <p class="mb-0"><?php echo esc_html($texto); ?></p>
             </div>
@@ -162,6 +188,8 @@ get_header();
         <li>Toda imagem tem texto alternativo.</li>
       </ul>
     </section>
+      </div>
+    </div>
   </div>
 </main>
 <?php
