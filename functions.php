@@ -190,35 +190,35 @@ add_action( 'widgets_init', 'eachline_widgets_init' );
 
 /**
  * Enfileira estilos e scripts do tema
- * - Usa CDNs para Bootstrap, Font Awesome e Google Fonts
+ * - Bootstrap, Font Awesome e a fonte ficam em assets/vendor, sem CDN
  * - Usa filemtime para versionar CSS local (cache bust controlado)
  */
 function eachline_assets() {
 
 	// --------- CSS --------- //
 
-	// Bootstrap via CDN
+	// Bootstrap
 	wp_enqueue_style(
 		'eachline-bootstrap',
-		'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css',
+		get_template_directory_uri() . '/assets/vendor/bootstrap/bootstrap.min.css',
 		array(),
 		'5.3.2'
 	);
 
-	// Font Awesome via CDN
+	// Font Awesome
 	wp_enqueue_style(
 		'eachline-font-awesome',
-		'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css',
+		get_template_directory_uri() . '/assets/vendor/fontawesome/css/all.min.css',
 		array(),
 		'7.0.1'
 	);
 
-	// Google Fonts – Atkinson Hyperlegible
+	// Fonte Atkinson Hyperlegible
 	wp_enqueue_style(
 		'eachline-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap',
+		get_template_directory_uri() . '/assets/vendor/atkinson/atkinson.css',
 		array(),
-		null
+		'1.0'
 	);
 
 	// CSS principal do tema (style.css)
@@ -266,10 +266,10 @@ function eachline_assets() {
 		true
 	);
 
-	// Bootstrap JS bundle via CDN (inclui Popper)
+	// Bootstrap JS bundle (inclui Popper)
 	wp_enqueue_script(
 		'eachline-bootstrap-js',
-		'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js',
+		get_template_directory_uri() . '/assets/vendor/bootstrap/bootstrap.bundle.min.js',
 		array(),
 		'5.3.2',
 		true
