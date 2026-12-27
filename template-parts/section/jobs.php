@@ -1,6 +1,6 @@
-<?php /*
+<?php
 // Campo ACF (opcional)
-$title = trim($jobs_container['jobs_title'] ?? '');
+$title = '';
 $fallback_title = 'Pronto para a jornada extraordinária conosco?';
 
 // Slug da categoria
@@ -42,4 +42,3 @@ $heading_id = 'jobs-title-' . wp_rand(1000, 9999);
 
   </div>
 </section>
-*/

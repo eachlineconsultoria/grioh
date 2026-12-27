@@ -11,19 +11,11 @@
   </header>
 
   <?php
-  /**
-   * CONFIGURAÇÃO MAILCHIMP — O QUE VOCÊ PRECISA ALTERAR AQUI:
-   *
-   * 1. Vá no Mailchimp > Audience > Signup forms > Embedded forms.
-   * 2. Copie a URL que vem no atributo "action" do <form>.
-   *    Exemplo:
-   *    https://xxxxxxx.us14.list-manage.com/subscribe/post?u=ABC123&id=DEF456
-   *
-   * 3. Substitua abaixo em $mailchimp_action
-   * 
-   * 4. O campo "EMAIL" deve ter name="EMAIL" (é obrigatório no Mailchimp)
-   */
-  $mailchimp_action = "https://eachline.us14.list-manage.com/subscribe/post?u=d51d140f62043abf424bdc80b&id=48f3ba52f1";
+  // O endereço é definido em Aparência > Opções da Eachline.
+  $mailchimp_action = eachline_option('mailchimp_url');
+  parse_str((string) wp_parse_url($mailchimp_action, PHP_URL_QUERY), $mc);
+  $mc_u  = $mc['u'] ?? '';
+  $mc_id = $mc['id'] ?? '';
   ?>
 
   <form
@@ -33,8 +25,8 @@
     target="_blank"
     novalidate>
 
-    <input type="hidden" name="u" value="d51d140f62043abf424bdc80b">
-    <input type="hidden" name="id" value="48f3ba52f1">
+    <input type="hidden" name="u" value="<?php echo esc_attr($mc_u); ?>">
+    <input type="hidden" name="id" value="<?php echo esc_attr($mc_id); ?>">
     <div class="row gx-2">
 
       <label for="emailNewsletter" class="visually-hidden">Email</label>
@@ -56,7 +48,9 @@
           <i class="ms-2 fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
 
+        <?php if ($mailchimp_action === eachline_option_defaults()['mailchimp_url']) : // token do formulário original ?>
         <input type="hidden" name="ht" value="b40589a59e763acbffd85b5a320f658093be839e:MTc2MzQ3MDIwMC40MjY3">
+        <?php endif; ?>
         <input type="hidden" name="mc_signupsource" value="hosted">
       </div>
 
@@ -65,7 +59,7 @@
     <!-- MAILCHIMP: campo anti-bot (Honeypot) -->
     <!-- 🔥 Copiar exatamente como o Mailchimp fornecer -->
     <div style="position: absolute; left: -5000px;" aria-hidden="true">
-      <input type="text" name="b_d51d140f62043abf424bdc80b_48f3ba52f1" tabindex="-1" value="">
+      <input type="text" name="<?php echo esc_attr("b_{$mc_u}_{$mc_id}"); ?>" tabindex="-1" value="">
     </div>
 
   </form>

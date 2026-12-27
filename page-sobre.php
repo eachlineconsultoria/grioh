@@ -16,7 +16,7 @@ get_header();
   </article>
 
   <?php get_template_part('template-parts/section/cta'); ?>
-  <?php /* 
+  <?php if (eachline_option('show_team')) : ?>
   <section class="section-container container">
     <h3 class="section-title">Liderança</h3>
 
@@ -61,8 +61,7 @@ get_header();
 
           <!-- CARD — sempre igual ao padrão antigo -->
           <div class="col-12 col-md-4">
-            <div class="card border-0 h-100 text-center card-member" data-bs-toggle="modal"
-              data-bs-target="#<?php echo esc_attr($modal_id); ?>">
+            <div class="card border-0 h-100 text-center card-member position-relative">
 
               <figure class="ratio m-0 ratio-1x1">
                 <img src="<?php echo esc_url($avatar); ?>" class="card-img-top object-fit-cover img-fluid"
@@ -70,7 +69,7 @@ get_header();
               </figure>
 
               <div class="p-0 pt-3 text-start border-0 card-body">
-                <h4 class="card-title mb-0"><?php echo esc_html($author->display_name); ?></h4>
+                <h4 class="card-title mb-0"><button type="button" class="btn btn-link p-0 text-reset text-decoration-none fw-bold stretched-link" data-bs-toggle="modal" data-bs-target="#<?php echo esc_attr($modal_id); ?>" aria-haspopup="dialog"><?php echo esc_html($author->display_name); ?></button></h4>
 
                 <?php if ($cargo): ?>
                   <p class="card-text"><?php echo esc_html($cargo); ?></p>
@@ -121,49 +120,49 @@ get_header();
                       <div class="modal-social mt-3 d-flex gap-3 flex-wrap">
 
                         <?php if ($instagram): ?>
-                          <a href="<?php echo esc_url($instagram); ?>" target="_blank">
+                          <a href="<?php echo esc_url($instagram); ?>" target="_blank" aria-label="Instagram">
                             <i class="fab fa-instagram fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($twitter): ?>
-                          <a href="<?php echo esc_url($twitter); ?>" target="_blank">
+                          <a href="<?php echo esc_url($twitter); ?>" target="_blank" aria-label="Twitter / X">
                             <i class="fab fa-x-twitter fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($linkedin): ?>
-                          <a href="<?php echo esc_url($linkedin); ?>" target="_blank">
+                          <a href="<?php echo esc_url($linkedin); ?>" target="_blank" aria-label="LinkedIn">
                             <i class="fab fa-linkedin fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($pinterest): ?>
-                          <a href="<?php echo esc_url($pinterest); ?>" target="_blank">
+                          <a href="<?php echo esc_url($pinterest); ?>" target="_blank" aria-label="Pinterest">
                             <i class="fab fa-pinterest fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($bluesky): ?>
-                          <a href="<?php echo esc_url($bluesky); ?>" target="_blank">
+                          <a href="<?php echo esc_url($bluesky); ?>" target="_blank" aria-label="Bluesky">
                             <i class="fa-brands fa-bluesky fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($facebook): ?>
-                          <a href="<?php echo esc_url($facebook); ?>" target="_blank">
+                          <a href="<?php echo esc_url($facebook); ?>" target="_blank" aria-label="Facebook">
                             <i class="fab fa-facebook fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($mastodon): ?>
-                          <a href="<?php echo esc_url($mastodon); ?>" target="_blank">
+                          <a href="<?php echo esc_url($mastodon); ?>" target="_blank" aria-label="Mastodon">
                             <i class="fa-brands fa-mastodon fa-lg"></i>
                           </a>
                         <?php endif; ?>
 
                         <?php if ($email): ?>
-                          <a href="mailto:<?php echo antispambot($email); ?>">
+                          <a href="mailto:<?php echo antispambot($email); ?>" aria-label="E-mail">
                             <i class="fa-solid fa-envelope fa-lg"></i>
                           </a>
                         <?php endif; ?>
@@ -190,7 +189,7 @@ get_header();
 
 
   </section>
-*/ ?>
+  <?php endif; ?>
 
 
   <?php

@@ -61,7 +61,7 @@ get_header();
       'link_category_slug' => 'parceiros',
       'section_id'         => 'partners',
       'custom_class'       => 'partners',
-      'limit'              => 6,
+      'limit'              => eachline_option('links_limit'),
     ]
   );
   ?>
