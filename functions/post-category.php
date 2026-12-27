@@ -108,7 +108,7 @@ function eachline_posts_by_category(
 
 							<footer class="mt-auto">
 								<a href="<?php the_permalink(); ?>" class="link-text link-primary">
-									<?php echo esc_html( $card_link_text ); ?>
+									<?php echo esc_html( $card_link_text ); ?><span class="visually-hidden">: <?php echo esc_html( get_the_title() ); ?></span>
 									<i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
 								</a>
 							</footer>

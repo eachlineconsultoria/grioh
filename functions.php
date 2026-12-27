@@ -233,6 +233,15 @@ function eachline_assets() {
 		true
 	);
 
+	// Avisa leitores de tela quando um link abre em nova aba
+	wp_enqueue_script(
+		'eachline-a11y',
+		get_template_directory_uri() . '/js/a11y.js',
+		array(),
+		filemtime( get_template_directory() . '/js/a11y.js' ),
+		true
+	);
+
 	// Bootstrap JS bundle via CDN (inclui Popper)
 	wp_enqueue_script(
 		'eachline-bootstrap-js',
