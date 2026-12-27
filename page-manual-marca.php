@@ -62,6 +62,7 @@ get_header();
   .manual-indice { position: sticky; top: 1.5rem; }
   body.admin-bar .manual-indice { top: calc(32px + 1.5rem); }
   .manual-indice h2 { margin-bottom: .5rem; }
+  .manual-indice ul, .manual-indice li { margin-left: 0 !important; padding-left: 0 !important; }
   [id^="marca-"] { scroll-margin-top: 4rem; }
   @media (max-width: 991.98px) { .manual-indice { position: static; } }
 </style>
