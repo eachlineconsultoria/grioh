@@ -108,6 +108,25 @@ function eachline_content_width() {
 add_action( 'after_setup_theme', 'eachline_content_width', 0 );
 
 /**
+ * Gera as versões das imagens novas em WebP.
+ * Vale só para envios feitos depois desta alteração.
+ */
+function eachline_webp_output_format( $formats ) {
+	$formats['image/jpeg'] = 'image/webp';
+	$formats['image/png']  = 'image/webp';
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'eachline_webp_output_format' );
+
+/**
+ * Reduz imagens maiores que 1920 px no envio.
+ */
+function eachline_big_image_threshold() {
+	return 1920;
+}
+add_filter( 'big_image_size_threshold', 'eachline_big_image_threshold' );
+
+/**
  * Registro de áreas de widget (sidebars)
  */
 function eachline_widgets_init() {
