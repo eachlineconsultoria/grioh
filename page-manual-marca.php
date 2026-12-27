@@ -245,7 +245,7 @@ get_header();
 
     <section aria-labelledby="marca-foto">
       <h2 id="marca-foto">Fotografia</h2>
-      <div class="manual-grid" role="list">
+      <div class="manual-grid mb-3" role="list">
         <div class="border rounded p-3" role="listitem">Pessoas reais, diversas, em situações do cotidiano.</div>
         <div class="border rounded p-3" role="listitem">Luz natural e tons quentes, sem filtros pesados.</div>
         <div class="border rounded p-3" role="listitem">Sem poses ensaiadas e sem estética de banco de imagens.</div>
@@ -283,7 +283,7 @@ get_header();
         <div class="manual-grid mb-3">
           <?php foreach ($itens as [$imagem, $legenda]) : ?>
             <figure class="manual-exemplo manual-foto mb-0 border <?php echo $ok ? 'border-success' : 'border-danger'; ?> rounded">
-              <div class="manual-quadro"><?php echo wp_kses_post($imagem); ?></div>
+              <div class="manual-quadro"><?php echo $imagem; // já escapado na montagem; wp_kses_post removeria o filtro do exemplo ?></div>
               <figcaption class="p-2">
                 <strong><?php echo $ok ? '✓ Use' : '✕ Não use'; ?>:</strong> <?php echo esc_html($legenda); ?>
               </figcaption>
