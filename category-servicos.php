@@ -265,7 +265,7 @@ $services = [
       'link_category_slug' => 'clientes',
       'section_id'         => 'clientes',
       'custom_class'       => 'clientes',
-      'limit'              => 6,
+      'limit'              => eachline_option('links_limit'),
     ]
   );
   ?>

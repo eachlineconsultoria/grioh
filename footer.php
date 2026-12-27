@@ -16,9 +16,9 @@ $author_svg = esc_url(get_template_directory_uri() . '/img/author.svg');
 $current_year = esc_html(wp_date('Y'));
 
 // Seções pré-footer
-get_template_part('template-parts/section/press');
+if (eachline_option('show_press')) get_template_part('template-parts/section/press');
 get_template_part('template-parts/section/newsletter');
-get_template_part('template-parts/section/jobs');
+if (eachline_option('show_jobs')) get_template_part('template-parts/section/jobs');
 ?>
 
 <footer id="colophon"
