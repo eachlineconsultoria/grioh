@@ -6,6 +6,9 @@
  * @package Eachline
  */
 
+// Campos do modelo "Manual da Marca".
+require_once get_template_directory() . '/functions/manual-marca.php';
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Segurança básica: bloqueia acesso direto ao arquivo.
 }
