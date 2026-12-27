@@ -64,6 +64,11 @@ global $wp_query;
     <?php if (is_category('artigos')): ?>
       <header class="section-header mb-5">
         <h2 class="section-title mb-0">Confira nossos artigos</h2>
+        <div class="section-description my-0">
+          <p class="m-0 p-0">
+			  compartilhamos conteúdos sobre consultoria em acessibilidade digital, web acessível e games acessíveis.<br>assine <a href="#newsletter">nossa newsletter</a> para não perder nenhuma novidade.
+			</p>
+        </div>
       </header>
     <?php endif; ?>
 

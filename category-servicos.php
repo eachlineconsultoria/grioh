@@ -253,6 +253,24 @@ $services = [
     );
     ?>
 
+
+  <!-- PARCEIROS (LINKS) -->
+  <?php
+  /**
+   * Seção customizada para exibir a categoria "parceiros"
+   * com limite de 6 itens e classe personalizada.
+   */
+  get_template_part(
+    'template-parts/section/section-links',
+    null,
+    [
+      'link_category_slug' => 'clientes',
+      'section_id'         => 'clientes',
+      'custom_class'       => 'clientes',
+      'limit'              => 6,
+    ]
+  );
+  ?>
 </main>
 
-<?php get_footer(); ?>
+<?php get_footer(); ?>

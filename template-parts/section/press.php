@@ -3,7 +3,7 @@
 /**
  * Retorna o link de uma categoria pelo slug.
  * Fallback seguro evita links quebrados.
- */
+
 function eachline_get_category_url($slug)
 {
   $term = get_category_by_slug(sanitize_title($slug));
@@ -45,3 +45,4 @@ function eachline_get_category_url($slug)
   </div>
 
 </section>
+*/
