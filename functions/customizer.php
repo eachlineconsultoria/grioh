@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 function eachline_customize_register( $wp_customize ) {
 
 	$wp_customize->add_setting( 'eachline_accent_color', [
-		'default'           => '#007bff',
+		'default'           => '#0069d9',
 		'sanitize_callback' => 'sanitize_hex_color',
 		'transport'         => 'postMessage',
 	] );
@@ -52,7 +52,7 @@ add_action( 'customize_preview_init', 'eachline_customize_preview_js' );
  * Carrega CSS dinâmico via wp_add_inline_style (melhor prática).
  */
 function eachline_customizer_css() {
-	$accent = sanitize_hex_color( get_theme_mod( 'eachline_accent_color', '#007bff' ) );
+	$accent = sanitize_hex_color( get_theme_mod( 'eachline_accent_color', '#0069d9' ) );
 
 	if ( ! $accent ) {
 		return;
