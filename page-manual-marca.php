@@ -46,6 +46,23 @@ $formas = [
 ];
 $logo_id = get_theme_mod('custom_logo');
 
+/** Cartão de exemplo: "Use" ou "Não use", sempre com texto, não só cor. */
+function eachline_manual_exemplo($logo_id, $ok, $legenda, $fundo = '#ffffff', $estilo = '')
+{
+  ?>
+  <li class="col-6 col-md-4">
+    <figure class="manual-exemplo h-100 mb-0 border <?php echo $ok ? 'border-success' : 'border-danger'; ?> rounded">
+      <div class="manual-palco" style="background:<?php echo esc_attr($fundo); ?>">
+        <?php echo wp_get_attachment_image($logo_id, 'medium', false, ['alt' => '', 'style' => $estilo]); ?>
+      </div>
+      <figcaption class="p-2">
+        <strong><?php echo $ok ? '✓ Use' : '✕ Não use'; ?>:</strong> <?php echo esc_html($legenda); ?>
+      </figcaption>
+    </figure>
+  </li>
+  <?php
+}
+
 $indice = [
   'marca-logo'       => 'Logotipo',
   'marca-formas'     => 'Formas',
@@ -64,6 +81,9 @@ get_header();
   .manual-indice h2 { margin-bottom: .5rem; }
   .manual-indice ul, .manual-indice li { margin-left: 0 !important; padding-left: 0 !important; }
   [id^="marca-"] { scroll-margin-top: 4rem; }
+  .manual-exemplo { overflow: hidden; }
+  .manual-palco { display: flex; align-items: center; justify-content: center; height: 160px; padding: 1.5rem; }
+  .manual-palco img { max-width: 80%; height: auto; }
   @media (max-width: 991.98px) { .manual-indice { position: static; } }
 </style>
 <main id="main-content" class="site-main">
@@ -104,12 +124,22 @@ get_header();
       </ul>
       <h3>Sobre fundos</h3>
       <p>Em fundos coloridos, use a versão monocromática (positiva ou negativa) com contraste suficiente. Sobre fotos, garanta que a marca continue legível.</p>
-      <h3>Não faça</h3>
-      <ul>
-        <li>Não altere proporções, posições nem as cores do logotipo.</li>
-        <li>Não distorça, não incline e não aplique sombra ou efeitos.</li>
-        <li>Não use a marca sobre fundo sem contraste.</li>
-      </ul>
+      <?php if ($logo_id) : ?>
+        <h3>Exemplos</h3>
+        <ul class="list-unstyled row g-3 mb-4">
+          <?php
+          eachline_manual_exemplo($logo_id, true, 'colorido sobre branco', '#ffffff');
+          eachline_manual_exemplo($logo_id, true, 'branco sobre preto', '#000000', 'filter:brightness(0) invert(1)');
+          eachline_manual_exemplo($logo_id, true, 'preto sobre amarelo', '#ffc62e', 'filter:brightness(0)');
+          eachline_manual_exemplo($logo_id, false, 'distorcido', '#ffffff', 'transform:scale(.7,1.4)');
+          eachline_manual_exemplo($logo_id, false, 'inclinado', '#ffffff', 'transform:rotate(-15deg)');
+          eachline_manual_exemplo($logo_id, false, 'com sombra', '#ffffff', 'filter:drop-shadow(8px 8px 4px rgba(0,0,0,.6))');
+          eachline_manual_exemplo($logo_id, false, 'cores trocadas', '#ffffff', 'filter:invert(1) hue-rotate(60deg) brightness(.8) sepia(.6)');
+          eachline_manual_exemplo($logo_id, false, 'colorido sobre fundo colorido', '#0077c9');
+          eachline_manual_exemplo($logo_id, false, 'sem contraste', '#1d1d1b', 'opacity:.6');
+          ?>
+        </ul>
+      <?php endif; ?>
       <h3>Junto de outras marcas</h3>
       <p>A Eachline fica à esquerda, e a marca parceira não passa da altura dela.</p>
     </section>
@@ -188,6 +218,28 @@ get_header();
         <li>Não use fotos de crianças e adolescentes.</li>
         <li>Toda imagem tem texto alternativo.</li>
       </ul>
+      <?php foreach (['usar' => '✓ Use', 'evitar' => '✕ Não use'] as $tipo => $titulo) :
+        $fotos = [];
+        for ($i = 1; $i <= 3; $i++) {
+          $foto = (int) get_post_meta(get_the_ID(), "foto_{$tipo}_{$i}", true);
+          if ($foto) $fotos[] = $foto;
+        }
+        if (!$fotos) continue;
+      ?>
+        <h3><?php echo esc_html($titulo); ?></h3>
+        <ul class="list-unstyled row g-3">
+          <?php foreach ($fotos as $foto) : ?>
+            <li class="col-6 col-md-4">
+              <figure class="mb-0">
+                <?php echo wp_get_attachment_image($foto, 'medium_large', false, ['class' => 'img-fluid rounded']); ?>
+                <?php if ($legenda = wp_get_attachment_caption($foto)) : ?>
+                  <figcaption class="mt-1"><?php echo esc_html($legenda); ?></figcaption>
+                <?php endif; ?>
+              </figure>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endforeach; ?>
     </section>
       </div>
     </div>
