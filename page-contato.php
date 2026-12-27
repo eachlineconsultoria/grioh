@@ -170,13 +170,19 @@ get_header();
 
             <hr class="my-3">
 
+            <?php
+            // Só mostra o bloco de imprensa quando há publicações na categoria.
+            $imprensa = get_category_by_slug('imprensa');
+            if ($imprensa && $imprensa->count > 0) :
+            ?>
             <!-- IMPRENSA -->
             <h3>Imprensa</h3>
             <p>Acompanhe as notícias na imprensa sobre nós.</p>
 
-            <a class="my-3 button button-primary" href="<?php echo esc_url(home_url('/category/imprensa')); ?>">
+            <a class="my-3 button button-primary" href="<?php echo esc_url(get_category_link($imprensa->term_id)); ?>">
               Clipping <i class="ms-2 fa-solid fa-arrow-right"></i>
             </a>
+            <?php endif; ?>
 
             <p>Para material institucional, acesse <a href="<?php echo esc_url(home_url('/sobre/manual-marca')); ?>">nosso manual da marca</a>.</p>
 
