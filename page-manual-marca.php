@@ -25,22 +25,25 @@ function eachline_contrast_ratio($a, $b)
 }
 
 $cores = [
-  'Cores das formas' => [
-    'Quadrado'  => '#f363f7',
-    'Igual'     => '#0077c9',
-    'Círculo'   => '#ff7029',
-    'Seta'      => '#ffc62e',
+  'Cores principais' => [
+    'Amarelo solar'   => '#ffc62e',
+    'Azul acessível'  => '#0077c9',
+    'Rosa inclusivo'  => '#f363f7',
+    'Laranja digital' => '#ff7029',
   ],
-  'Cores da interface' => [
-    'Primária'   => '#b4009e',
-    'Secundária' => '#4668c5',
-    'Escura'     => '#111111',
-    'Clara'      => '#dddddd',
-    'Branca'     => '#ffffff',
+  'Cores de apoio' => [
+    'Branco' => '#fcfcfc',
+    'Preto'  => '#000000',
+    'Cinza'  => '#9e9e9e',
   ],
 ];
 
-$formas = ['square' => 'Quadrado', 'equal' => 'Igual', 'circle' => 'Círculo', 'arrow' => 'Seta'];
+$formas = [
+  'square' => ['Quadrado', 'solidez e estrutura', 'A base sobre a qual o conhecimento e a acessibilidade se constroem.'],
+  'equal'  => ['Igual', 'igualdade e equidade', 'A crença de que o acesso deve ser o mesmo para todos.'],
+  'circle' => ['Círculo', 'movimento contínuo', 'O ciclo de aprendizado e adaptação que guia o avanço da acessibilidade.'],
+  'arrow'  => ['Seta', 'evolução e direção', 'O impulso de ir além, rumo a um futuro mais inclusivo.'],
+];
 $logo_id = get_theme_mod('custom_logo');
 
 get_header();
@@ -60,25 +63,44 @@ get_header();
         </div>
         <p><a href="<?php echo esc_url(wp_get_attachment_url($logo_id)); ?>" download>Baixar o logotipo (PNG)</a></p>
       <?php endif; ?>
+      <p>A versão horizontal é a preferencial. Há também a versão vertical, com "each" sobre "line", e a internacional, com a assinatura "digital accessibility".</p>
+      <h3>Área de reserva</h3>
+      <p>Deixe um respiro "x" em todos os lados. Na versão horizontal, "x" é a altura do quadrado rosa. Na vertical, é a altura da letra "a".</p>
+      <h3>Redução mínima</h3>
       <ul>
-        <li>Use sobre fundo branco ou claro, com bom contraste.</li>
-        <li>Não distorça, não gire e não troque as cores.</li>
-        <li>Deixe em volta um respiro de pelo menos a altura de uma das formas.</li>
+        <li>Horizontal: 190 px de largura em tela, 26 mm impresso.</li>
+        <li>Vertical: 76 px de altura em tela, 13 mm impresso.</li>
       </ul>
+      <h3>Sobre fundos</h3>
+      <p>Em fundos coloridos, use a versão monocromática (positiva ou negativa) com contraste suficiente. Sobre fotos, garanta que a marca continue legível.</p>
+      <h3>Não faça</h3>
+      <ul>
+        <li>Não altere proporções, posições nem as cores do logotipo.</li>
+        <li>Não distorça, não incline e não aplique sombra ou efeitos.</li>
+        <li>Não use a marca sobre fundo sem contraste.</li>
+      </ul>
+      <h3>Junto de outras marcas</h3>
+      <p>A Eachline fica à esquerda, e a marca parceira não passa da altura dela.</p>
     </section>
 
     <section class="mb-5" aria-labelledby="marca-formas">
       <h2 id="marca-formas">Formas</h2>
       <ul class="list-unstyled row g-3">
-        <?php foreach ($formas as $arquivo => $nome) : ?>
-          <li class="col-6 col-md-3">
+        <?php foreach ($formas as $arquivo => [$nome, $ideia, $texto]) : ?>
+          <li class="col-12 col-sm-6 col-md-3">
             <div class="border rounded p-4 text-center h-100">
-              <img src="<?php echo esc_url(get_template_directory_uri() . "/img/icons/icon-{$arquivo}.svg"); ?>" alt="" width="64" height="64">
-              <p class="mb-0 mt-2"><?php echo esc_html($nome); ?></p>
+              <?php if ($arquivo === 'square') : // o SVG do tema tem outro tom de rosa ?>
+                <span class="d-inline-block rounded-1" style="width:56px;height:56px;margin:4px;background:#f363f7" aria-hidden="true"></span>
+              <?php else : ?>
+                <img src="<?php echo esc_url(get_template_directory_uri() . "/img/icons/icon-{$arquivo}.svg"); ?>" alt="" width="64" height="64">
+              <?php endif; ?>
+              <h3 class="h5 mt-3"><?php echo esc_html($nome . ': ' . $ideia); ?></h3>
+              <p class="mb-0"><?php echo esc_html($texto); ?></p>
             </div>
           </li>
         <?php endforeach; ?>
       </ul>
+      <p>As formas podem ser recoloridas com a paleta, ajustadas, combinadas e sobrepostas, desde que a composição continue clara.</p>
     </section>
 
     <section class="mb-5" aria-labelledby="marca-cores">
@@ -106,16 +128,38 @@ get_header();
 
     <section class="mb-5" aria-labelledby="marca-tipografia">
       <h2 id="marca-tipografia">Tipografia</h2>
-      <p><a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a>, criada pelo Braille Institute para facilitar a leitura por pessoas com baixa visão. Pesos usados: 400 e 700.</p>
+      <h3>Gilroy</h3>
+      <p>Tipografia principal, para títulos e destaques. Pesos: medium, semibold e bold.</p>
+      <h3>Atkinson Hyperlegible</h3>
+      <p><a href="https://www.brailleinstitute.org/freefont/">Tipografia de apoio</a>, para títulos, subtítulos, textos e botões. Criada pelo Braille Institute para pessoas com baixa visão. Pesos: regular e bold.</p>
       <p class="display-6">Aa Bb Cc 0123456789 Il1 O0</p>
     </section>
 
-    <section aria-labelledby="marca-texto">
-      <h2 id="marca-texto">Texto</h2>
+    <section class="mb-5" aria-labelledby="marca-icones">
+      <h2 id="marca-icones">Ícones</h2>
+      <p>Formas geométricas simples, preenchimento sólido, traço uniforme e cantos levemente arredondados. Com cor, use a paleta e mantenha contraste mínimo de 4,5:1.</p>
+    </section>
+
+    <section class="mb-5" aria-labelledby="marca-texto">
+      <h2 id="marca-texto">Voz e texto</h2>
+      <p>O tom é humano, engajado e educativo.</p>
       <ul>
-        <li>No site, os textos aparecem em letras minúsculas.</li>
-        <li>Escreva de forma direta e simples.</li>
-        <li>Descreva as imagens com texto alternativo.</li>
+        <li>"A eachline", no feminino, e em minúsculas, mesmo no início da frase.</li>
+        <li>Frases curtas, em ordem direta, indo ao assunto.</li>
+        <li>Termos neutros e sem expressões capacitistas.</li>
+        <li>Explique termos técnicos.</li>
+        <li>Evite memes, ditados, diminutivos e ponto e vírgula.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="marca-foto">
+      <h2 id="marca-foto">Fotografia</h2>
+      <ul>
+        <li>Pessoas reais, diversas, em situações do cotidiano.</li>
+        <li>Luz natural e tons quentes, sem filtros pesados.</li>
+        <li>Sem poses ensaiadas e sem estética de banco de imagens.</li>
+        <li>Não use fotos de crianças e adolescentes.</li>
+        <li>Toda imagem tem texto alternativo.</li>
       </ul>
     </section>
   </div>
