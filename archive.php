@@ -6,6 +6,9 @@
  */
 
 get_header();
+?>
+<main id="main-content">
+<?php
 
 /**
  * 1. Objeto atual (categoria, tag, autor, data, CPT, taxonomia...)
@@ -158,4 +161,5 @@ global $wp_query;
 <?php get_template_part('template-parts/section/cta'); ?>
 <?php get_template_part('template-parts/section/testimonial'); ?>
 
+</main>
 <?php get_footer(); ?>

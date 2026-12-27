@@ -8,6 +8,9 @@
  */
 
 get_header();
+?>
+<main id="main-content">
+<?php
 
 // Hero antes do conteúdo (padrão do tema)
 get_template_part('template-parts/section/hero');
@@ -158,5 +161,8 @@ $category_query = new WP_Query([
 
 <?php
 wp_reset_postdata();
+?>
+</main>
+<?php
 get_footer();
 ?>

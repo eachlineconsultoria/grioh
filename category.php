@@ -6,6 +6,9 @@
  */
 
 get_header();
+?>
+<main id="main-content">
+<?php
 
 // Hero da página
 get_template_part('template-parts/section/hero');
@@ -134,5 +137,8 @@ global $wp_query;
 
 <?php
 wp_reset_postdata();
+?>
+</main>
+<?php
 get_footer();
 ?>

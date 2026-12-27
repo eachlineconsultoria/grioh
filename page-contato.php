@@ -67,7 +67,7 @@ get_header();
                     <a href="<?php echo esc_url(get_permalink($page->ID)); ?>"><?php echo $thumb; ?></a>
                   <?php else: ?>
                     <img
-                      src="<?php echo esc_url(get_template_directory_uri() . '/img/case-default.jpg'); ?>"
+                      src="<?php echo esc_url(get_template_directory_uri() . '/img/hero-default.svg'); ?>"
                       alt="Imagem padrão"
                       class="img-fluid card-image rounded-top w-100">
                   <?php endif; ?>

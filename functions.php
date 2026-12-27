@@ -215,12 +215,14 @@ function eachline_assets() {
 	$aplicacao_path = get_template_directory() . '/aplicacao.css';
 	$aplicacao_ver  = file_exists( $aplicacao_path ) ? filemtime( $aplicacao_path ) : _S_VERSION;
 
-	wp_enqueue_style(
-		'eachline-aplicacao',
-		get_template_directory_uri() . '/aplicacao.css',
-		array( 'eachline-style' ),
-		$aplicacao_ver
-	);
+	if ( file_exists( $aplicacao_path ) ) {
+		wp_enqueue_style(
+			'eachline-aplicacao',
+			get_template_directory_uri() . '/aplicacao.css',
+			array( 'eachline-style' ),
+			$aplicacao_ver
+		);
+	}
 
 	// --------- JS --------- //
 

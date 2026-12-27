@@ -65,14 +65,18 @@
     <!-- MAILCHIMP: campo anti-bot (Honeypot) -->
     <!-- 🔥 Copiar exatamente como o Mailchimp fornecer -->
     <div style="position: absolute; left: -5000px;" aria-hidden="true">
-      <input type="text" name="b_SEU_U_SEU_ID" tabindex="-1" value="">
+      <input type="text" name="b_d51d140f62043abf424bdc80b_48f3ba52f1" tabindex="-1" value="">
     </div>
 
   </form>
 
   <p class="newsletter-info mt-2 text-center">
     Ao clicar em "Assinar", você confirma que concorda com nossos
-    <a href="#">Termos e Condições</a>.
+    <?php if (get_privacy_policy_url()) : ?>
+      <a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Política de Privacidade</a>.
+    <?php else : ?>
+      Termos e Condições.
+    <?php endif; ?>
   </p>
 
 </section>
