@@ -1353,3 +1353,34 @@ form .form-control {
       flex-direction: column; }
 
 /*# sourceMappingURL=style.css.map */
+
+/* Acessibilidade
+--------------------------------------------- */
+/* Foco visível e igual em todo o site, também sobre fundos escuros.
+   O !important vence o "outline: 0" do Bootstrap. */
+body :focus-visible {
+  outline: 3px solid #0077c9 !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #fff !important; }
+
+/* Alvos de toque de pelo menos 24 px (WCAG 2.5.8). */
+[class*="social-share-"], [class*="social-author-"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px; }
+
+.post-tags a, .post-tags .badge {
+  display: inline-block;
+  line-height: 24px;
+  padding-top: 0;
+  padding-bottom: 0; }
+
+/* Quem pede menos movimento no sistema não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important; } }
