@@ -374,6 +374,7 @@ require_once get_template_directory() . '/functions/post-category.php';
  * Campos extras no perfil de usuário (cargo, redes, exibir no site, etc.)
  */
 require_once get_template_directory() . '/functions/user_extra_fields.php';
+require_once get_template_directory() . '/functions/user_avatar.php';
 /**
  * Remove os textos das urls de categorias e tags
  */
