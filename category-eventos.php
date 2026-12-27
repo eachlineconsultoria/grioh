@@ -63,8 +63,7 @@ $category_query = new WP_Query([
             [
                 'link_category_slug' => 'parceiros',
                 'section_id'         => 'partners',
-                'custom_title'       => 'Convira quem confia em nós!',
-                'custom_description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...',
+                'custom_title'       => 'Confira quem confia em nós!'
             ]
         );
         ?>

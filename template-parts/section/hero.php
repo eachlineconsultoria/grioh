@@ -138,7 +138,8 @@ $hero_image_url = esc_url($hero_image_url);
       <figure class="hero-image mb-0 h-100">
         <img 
           src="<?php echo $hero_image_url; ?>" 
-          class="img-fluid w-100 h-100 rounded object-fit-cover"
+          class="img-fluid w-100 h-100 rounded <?php echo str_contains($hero_image_url, '/img/hero-default.') ? 'object-fit-contain' : 'object-fit-cover'; ?>"
+          style="background-color: #ebebeb;"
           alt="<?php echo esc_attr($title); ?>"
           loading="eager"
           decoding="async"

@@ -46,8 +46,7 @@ global $wp_query;
         [
           'link_category_slug' => 'parceiros',
           'section_id' => 'partners',
-          'custom_title' => 'Convira quem confia em nós!',
-          'custom_description' => 'Lorem ipsum dolor sit amet...'
+          'custom_title' => 'Confira quem confia em nós!'
         ]
       );
     ?>
@@ -59,18 +58,12 @@ global $wp_query;
     <?php if (is_category('cases')): ?>
       <header class="section-header mb-5">
         <h2 class="section-title mb-0">Histórias de Sucesso</h2>
-        <div class="section-description my-0">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit...
-        </div>
       </header>
     <?php endif; ?>
 
     <?php if (is_category('artigos')): ?>
       <header class="section-header mb-5">
         <h2 class="section-title mb-0">Confira nossos artigos</h2>
-        <div class="section-description my-0">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit...
-        </div>
       </header>
     <?php endif; ?>
 
