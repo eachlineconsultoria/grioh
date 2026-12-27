@@ -22,9 +22,7 @@ get_header();
 
 
     <?php
-     * Loop de membros — versão nova usando usuários,
-     * mas com estrutura HTML/CSS idêntica ao members.php antigo.
-
+    // Membros: usuários marcados com "Exibir no site".
     $authors = get_users([
       'meta_key' => 'show_in_site',
       'meta_value' => 1,
