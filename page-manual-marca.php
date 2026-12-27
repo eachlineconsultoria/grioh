@@ -261,7 +261,7 @@ get_header();
         ],
         'evitar' => [
           ['foto-grupo', 'filtros pesados e cores exageradas', 'filter:saturate(3.5) contrast(1.7) hue-rotate(-25deg)', 'Foto de grupo com cores artificiais'],
-          ['foto-trabalho', 'imagem distorcida', 'transform:scaleX(1.6)', 'Foto esticada na horizontal'],
+          ['foto-trabalho', 'imagem distorcida', 'width:45%;object-fit:fill;display:block;margin:0 auto', 'Foto achatada na horizontal'],
           ['foto-celular', 'sem nitidez ou escura', 'filter:blur(4px) brightness(.45)', 'Foto desfocada e escura'],
         ],
       ];
