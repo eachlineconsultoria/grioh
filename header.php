@@ -94,7 +94,7 @@ wp_nav_menu([
 									<i class="fa-solid fa-magnifying-glass"></i>
 								</button>
 							</li>
-
+<?php /*
 							<!-- Idiomas (placeholder) -->
 							<li class="nav-item">
 								<button class="nav-link btn p-0"
@@ -103,7 +103,7 @@ wp_nav_menu([
 									<span class="visually-hidden"><?php esc_html_e('Selecionar idioma', 'eachline'); ?></span>
 									<i class="fa-solid fa-language"></i>
 								</button>
-							</li>
+							</li> */?>
 
 						</ul>
 					</div>
@@ -134,4 +134,4 @@ wp_nav_menu([
 
 			</div>
 		</div>
-	</div>
+	</div>
